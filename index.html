@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLOUD NOTE-TAKING APP</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to Cloud Note-Taking App</h1>
+        <p>Access your notes from anywhere, anytime!</p>
+        <div id="notesList">
+            <!-- Notes will be dynamically added here -->
+        </div>
+
+        <form id =noteForm>
+            <input type="text" id="noteTitle" placeholder="Note Title" required>
+            <textarea id="noteInput" placeholder="Enter your note here..." required></textarea>
+            <button type="submit">Add Note</button>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>   
+</html>
