@@ -1,26 +1,90 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CLOUD NOTE-TAKING APP</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cloud Notes</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
-    <div class="container">
-        <h1>Welcome to Cloud Note-Taking App</h1>
-        <p>Access your notes from anywhere, anytime!</p>
-        <div id="notesList">
-            <!-- Notes will be dynamically added here -->
+  <div class="bg-blur"></div>
+
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">☁️</div>
+        <div>
+          <h1>Cloud Notes</h1>
+          <p class="subtitle">Write it. Save it. Find it fast.</p>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="chip"><span id="noteCount">0</span> notes</div>
+        <button id="themeBtn" class="btn btn-ghost" type="button" title="Toggle theme">🌙</button>
+        <button id="downloadBtn" class="btn btn-ghost" type="button">Download .txt</button>
+        <button id="clearAllBtn" class="btn btn-danger" type="button">Clear all</button>
+      </div>
+    </header>
+
+    <section class="grid">
+      <!-- Left: composer -->
+      <section class="card composer">
+        <h2 id="formTitle">New note</h2>
+
+        <form id="noteForm">
+          <label class="label" for="categorySelect">Category</label>
+          <select id="categorySelect">
+            <option value="School">School</option>
+            <option value="Work">Work</option>
+            <option value="Personal">Personal</option>
+          </select>
+
+          <label class="label" for="noteInput">Your note</label>
+          <textarea id="noteInput" placeholder="Type something…"></textarea>
+
+          <div class="row">
+            <button id="saveBtn" class="btn btn-primary" type="submit">Add Note</button>
+            <button id="cancelEditBtn" class="btn btn-ghost" type="button" style="display:none;">Cancel</button>
+            <button id="demoBtn" class="btn btn-ghost" type="button">Add Sample</button>
+          </div>
+
+          <p class="hint">Notes are saved automatically on this browser.</p>
+        </form>
+      </section>
+
+      <!-- Right: list -->
+      <section class="card list">
+        <div class="list-head">
+          <h2>Your notes</h2>
+
+          <div class="filters">
+            <select id="filterCategory">
+              <option value="All">All</option>
+              <option value="School">School</option>
+              <option value="Work">Work</option>
+              <option value="Personal">Personal</option>
+            </select>
+
+            <input id="searchInput" type="search" placeholder="Search notes…" />
+          </div>
         </div>
 
-        <form id =noteForm>
-            <input type="text" id="noteTitle" placeholder="Note Title" required>
-            <textarea id="noteInput" placeholder="Enter your note here..." required></textarea>
-            <button type="submit">Add Note</button>
-        </form>
-    </div>
+        <div id="noteList" class="note-list"></div>
 
-    <script src="script.js"></script>
-</body>   
+        <div id="emptyState" class="empty">
+          <div class="empty-emoji">📝</div>
+          <p>No notes yet. Add your first note!</p>
+        </div>
+      </section>
+    </section>
+
+    <footer class="footer">
+      <span>Made with ☁️ for ITE386</span>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
 </html>
